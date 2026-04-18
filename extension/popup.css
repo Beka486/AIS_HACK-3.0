@@ -1,0 +1,176 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  width: 380px;
+  margin: 0;
+  color: #17211d;
+  background: #f8faf8;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+.agent {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 8px;
+  color: white;
+  background: #101814;
+}
+
+.mark {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  color: #101814;
+  background: #ffd84d;
+  font-weight: 900;
+}
+
+h1 {
+  margin: 0;
+  font-size: 16px;
+  letter-spacing: 0;
+}
+
+p {
+  margin: 3px 0 0;
+  color: #c9d7d0;
+  font-size: 12px;
+}
+
+.status {
+  border-left: 5px solid #2ccad3;
+  border-radius: 8px;
+  padding: 10px;
+  background: #eefafa;
+  line-height: 1.35;
+  font-size: 13px;
+}
+
+textarea {
+  width: 100%;
+  min-height: 92px;
+  resize: vertical;
+  border: 1px solid #cfdad4;
+  border-radius: 8px;
+  padding: 10px;
+  color: #17211d;
+  background: white;
+  font: inherit;
+  line-height: 1.35;
+}
+
+textarea:focus {
+  outline: 3px solid rgba(44, 202, 211, 0.25);
+  border-color: #2ccad3;
+}
+
+.patient-add {
+  border-top: 1px solid #d9e8e0;
+  padding-top: 10px;
+}
+
+.patient-add summary {
+  color: #076b49;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.patient-add form {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.patient-add input {
+  width: 100%;
+  border: 1px solid #cfdad4;
+  border-radius: 8px;
+  padding: 9px;
+  color: #17211d;
+  background: white;
+  font: inherit;
+}
+
+.file-label,
+.patient-add select {
+  display: grid;
+  gap: 6px;
+  color: #17211d;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.patient-add select {
+  width: 100%;
+  border: 1px solid #cfdad4;
+  border-radius: 8px;
+  padding: 9px;
+  background: white;
+  font: inherit;
+}
+
+.preview-box {
+  border: 1px solid #cfdad4;
+  border-radius: 8px;
+  padding: 10px;
+  background: #f8faf8;
+}
+
+.preview-box p {
+  max-height: 150px;
+  overflow: auto;
+  color: #17211d;
+  white-space: pre-wrap;
+}
+
+.controls,
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+button {
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.primary {
+  color: #101814;
+  background: #ffd84d;
+}
+
+.dark {
+  color: white;
+  background: #101814;
+}
+
+.chips button {
+  color: #00553d;
+  background: #c8f7e7;
+  font-size: 12px;
+}
+
+.main-actions button {
+  flex: 1 1 calc(50% - 8px);
+  min-height: 46px;
+  color: white;
+  background: #0f8f62;
+  font-size: 13px;
+}

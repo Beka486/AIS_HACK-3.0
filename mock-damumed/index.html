@@ -1,0 +1,646 @@
+﻿<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Damumed Sandbox | Aqbobek</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <section class="auth-screen" data-auth-screen>
+      <div class="auth-card">
+        <span class="brand-mark">A</span>
+        <p class="eyebrow">Aqbobek ID</p>
+        <h1>Вход в медицинскую песочницу</h1>
+        <p class="auth-copy">Отдельный доступ для врачей, пациентов и администратора базы данных.</p>
+
+        <div class="demo-accounts">
+          <button data-demo-login="doctor@aqbobek.kz" type="button">Врач</button>
+          <button data-demo-login="parent@demo.kz" type="button">Пациент</button>
+          <button data-demo-login="admin@aqbobek.kz" type="button">Админ</button>
+        </div>
+
+        <form class="auth-form" data-login-form>
+          <label>
+            Email
+            <input name="email" type="email" value="doctor@aqbobek.kz" required />
+          </label>
+          <label>
+            Пароль
+            <input name="password" type="password" value="1234" required />
+          </label>
+          <button class="action" type="submit">Войти</button>
+        </form>
+
+        <details class="register-box">
+          <summary>Зарегистрировать нового пациента</summary>
+          <form class="auth-form" data-register-form>
+            <label>
+              ФИО ребенка
+              <input name="name" value="Ким Даниэль" required />
+            </label>
+            <label>
+              Email родителя
+              <input name="email" type="email" value="kim.parent@demo.kz" required />
+            </label>
+            <label>
+              Телефон
+              <input name="phone" value="+7 705 555 44 33" required />
+            </label>
+            <label>
+              Законный представитель
+              <input name="guardian" value="Мать: Ким Анна Викторовна" required />
+            </label>
+            <button class="action secondary" type="submit">Создать учетную запись</button>
+          </form>
+        </details>
+      </div>
+    </section>
+
+    <div class="app-shell" data-app-shell hidden>
+    <aside class="sidebar" aria-label="Навигация КМИС">
+      <div class="brand">
+        <span class="brand-mark">A</span>
+        <div>
+          <strong>Aqbobek</strong>
+          <small>КМИС-песочница</small>
+        </div>
+      </div>
+
+      <label class="search-label" for="patientSearch">Пациент</label>
+      <input id="patientSearch" class="search" type="search" value="Иванов Тимур" />
+
+      <nav class="patient-list" data-kmis-region="patients">
+        <button
+          class="patient-card active"
+          data-kmis-patient="Иванов Тимур"
+          data-age="8 лет"
+          data-birthdate="14.02.2018"
+          data-iin="180214******"
+          data-diagnosis="ДЦП, спастическая диплегия"
+          data-course="Повторный курс · 14 дней"
+          data-guardian="Мать: Иванова Алия Сериковна"
+          data-phone="+7 701 234 56 78"
+          data-address="г. Актобе, ул. Абая, 18"
+          data-consent="Согласие законного представителя получено"
+          type="button"
+        >
+          <strong>Иванов Тимур</strong>
+          <span>8 лет · ДЦП, спастическая диплегия</span>
+        </button>
+        <button
+          class="patient-card"
+          data-kmis-patient="Садыкова Амина"
+          data-age="6 лет"
+          data-birthdate="03.09.2019"
+          data-iin="190903******"
+          data-diagnosis="ЗРР, мышечный гипотонус"
+          data-course="Первичный курс · 14 дней"
+          data-guardian="Отец: Садыков Марат Ерланович"
+          data-phone="+7 707 111 45 90"
+          data-address="г. Актобе, мкр. Батыс-2, 41"
+          data-consent="Согласие законного представителя получено"
+          type="button"
+        >
+          <strong>Садыкова Амина</strong>
+          <span>6 лет · ЗРР, гипотонус</span>
+        </button>
+        <button
+          class="patient-card"
+          data-kmis-patient="Петров Артем"
+          data-age="10 лет"
+          data-birthdate="22.05.2015"
+          data-iin="150522******"
+          data-diagnosis="Последствия ЧМТ, атактический синдром"
+          data-course="Контрольный курс · 14 дней"
+          data-guardian="Мать: Петрова Елена Андреевна"
+          data-phone="+7 777 890 12 34"
+          data-address="г. Актобе, пр. Мира, 7"
+          data-consent="Согласие законного представителя получено"
+          type="button"
+        >
+          <strong>Петров Артем</strong>
+          <span>10 лет · последствия ЧМТ</span>
+        </button>
+      </nav>
+
+      <div class="shift">
+        <span>Смена</span>
+        <strong>18 апреля · 09:00-17:00</strong>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Реабилитационный курс · 14 дней</p>
+          <h1 data-kmis-current-patient>Иванов Тимур</h1>
+        </div>
+        <div class="doctor">
+          <span data-current-role>Врач</span>
+          <strong data-current-user>Д-р Нурланова</strong>
+          <button class="logout" data-logout type="button">Выйти</button>
+        </div>
+      </header>
+
+      <section class="patient-passport" data-kmis-region="patient-passport">
+        <article>
+          <span>Возраст</span>
+          <strong data-patient-age>8 лет</strong>
+        </article>
+        <article>
+          <span>Дата рождения</span>
+          <strong data-patient-birthdate>14.02.2018</strong>
+        </article>
+        <article>
+          <span>ИИН</span>
+          <strong data-patient-iin>180214******</strong>
+        </article>
+        <article>
+          <span>Диагноз</span>
+          <strong data-patient-diagnosis>ДЦП, спастическая диплегия</strong>
+        </article>
+        <article>
+          <span>Курс</span>
+          <strong data-patient-course>Повторный курс · 14 дней</strong>
+        </article>
+        <article>
+          <span>Несовершеннолетний</span>
+          <strong>Да</strong>
+        </article>
+        <article class="wide">
+          <span>Законный представитель</span>
+          <strong data-patient-guardian>Мать: Иванова Алия Сериковна</strong>
+        </article>
+        <article>
+          <span>Телефон</span>
+          <strong data-patient-phone>+7 701 234 56 78</strong>
+        </article>
+        <article class="wide">
+          <span>Адрес</span>
+          <strong data-patient-address>г. Актобе, ул. Абая, 18</strong>
+        </article>
+        <article class="wide success">
+          <span>Документы</span>
+          <strong data-patient-consent>Согласие законного представителя получено</strong>
+        </article>
+      </section>
+
+      <section class="notice" data-system-status>
+        <strong>КМИС-песочница:</strong>
+        <span>Демо-интерфейс реабилитационного центра для приема, расписания, услуг, эпикриза и базы пациентов.</span>
+      </section>
+
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-kmis-nav="primary" data-target="primary" type="button">Первичный прием</button>
+        <button class="tab" data-kmis-nav="schedule" data-target="schedule" type="button">Расписание процедур</button>
+        <button class="tab" data-kmis-nav="services" data-target="services" type="button">Услуги и дневники</button>
+        <button class="tab" data-kmis-nav="epicrisis" data-target="epicrisis" type="button">Выписной эпикриз</button>
+        <button class="tab" data-target="registry" data-role-tab="doctor admin" type="button">Регистратура</button>
+        <button class="tab" data-target="database" data-role-tab="doctor admin" type="button">База данных</button>
+        <button class="tab" data-target="actionLog" data-role-tab="doctor admin" type="button">Журнал действий</button>
+        <button class="tab" data-target="specialistsStatus" data-role-tab="doctor admin" type="button">Специалисты</button>
+        <button class="tab" data-target="patientPortal" data-role-tab="patient" type="button">Мой кабинет</button>
+        <button class="tab" data-target="faq" type="button">FAQ</button>
+      </div>
+
+      <section id="primary" class="panel active" data-kmis-page="primary">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Форма 025/у · первичный осмотр</p>
+            <h2>Гранулярные медицинские поля</h2>
+          </div>
+          <span class="badge">ожидает диктовку</span>
+        </div>
+
+        <div class="form-grid">
+          <label>
+            Жалобы
+            <textarea data-kmis-field="complaints" placeholder="Боли, ограничение движений, сон, поведение"></textarea>
+          </label>
+          <label>
+            Анамнез заболевания
+            <textarea data-kmis-field="anamnesis" placeholder="Беременность, роды, динамика, прошлые курсы"></textarea>
+          </label>
+          <label>
+            Объективный статус
+            <textarea data-kmis-field="objective" placeholder="Тонус, объем движений, походка, координация"></textarea>
+          </label>
+          <label>
+            Неврологический статус
+            <textarea data-kmis-field="neuro" placeholder="Рефлексы, парезы, чувствительность"></textarea>
+          </label>
+          <label>
+            Назначения
+            <textarea data-kmis-field="appointments" placeholder="ЛФК, массаж, психолог, физиотерапия"></textarea>
+          </label>
+          <label>
+            Рекомендации
+            <textarea data-kmis-field="recommendations" placeholder="Домашний режим, контроль, повторный прием"></textarea>
+          </label>
+        </div>
+      </section>
+
+      <section id="schedule" class="panel" data-kmis-page="schedule">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">9 рабочих дней · проверка доступности специалистов</p>
+            <h2>Сетка реабилитации</h2>
+          </div>
+          <span class="badge">ожидает заполнения</span>
+        </div>
+
+        <div class="specialists" data-kmis-region="specialists">
+          <article data-specialist="ЛФК" data-slots="09:00,10:20,11:40,14:00,15:20">
+            <strong>ЛФК · Ермек</strong>
+            <span>слоты 40 минут</span>
+          </article>
+          <article data-specialist="Массаж" data-slots="09:40,11:00,12:20,14:40,16:00">
+            <strong>Массаж · Айдана</strong>
+            <span>слоты 30 минут</span>
+          </article>
+          <article data-specialist="Психолог" data-slots="10:00,11:30,13:30,15:00">
+            <strong>Психолог · Мадина</strong>
+            <span>слоты 40 минут</span>
+          </article>
+          <article data-specialist="Физиотерапия" data-slots="09:20,10:40,12:00,15:40">
+            <strong>Физиотерапия · Руслан</strong>
+            <span>слоты 30 минут</span>
+          </article>
+        </div>
+
+        <table class="schedule-table" data-kmis-table="schedule">
+          <thead>
+            <tr>
+              <th>День</th>
+              <th>Дата</th>
+              <th>Время</th>
+              <th>Процедура</th>
+              <th>Специалист</th>
+              <th>Статус</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="empty-row"><td colspan="6">Расписание появится здесь после формирования сетки процедур.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="services" class="panel" data-kmis-page="services">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Тайм-менеджмент статусов</p>
+            <h2>Услуги и дневники выполнения</h2>
+          </div>
+          <span class="badge">текущий день</span>
+        </div>
+
+        <table class="services-table" data-kmis-table="services">
+          <thead>
+            <tr>
+              <th>Время</th>
+              <th>Услуга</th>
+              <th>Специалист</th>
+              <th>Дневник</th>
+              <th>Статус</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-service-row>
+              <td data-service-time>09:00</td>
+              <td data-service-name>ЛФК</td>
+              <td>Ермек</td>
+              <td><textarea data-kmis-field="service-diary" placeholder="Короткий результат процедуры"></textarea></td>
+              <td><span class="status planned" data-service-status>Запланировано</span></td>
+            </tr>
+            <tr data-service-row>
+              <td data-service-time>09:40</td>
+              <td data-service-name>Массаж</td>
+              <td>Айдана</td>
+              <td><textarea placeholder="Короткий результат процедуры"></textarea></td>
+              <td><span class="status planned">Запланировано</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="epicrisis" class="panel" data-kmis-page="epicrisis">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Выписной документ</p>
+            <h2>Эпикриз</h2>
+          </div>
+          <span class="badge green">готов к сборке</span>
+        </div>
+        <div class="form-grid two">
+          <label>
+            Динамика за курс
+            <textarea data-kmis-field="course-dynamics" placeholder="Изменения тонуса, навыков, переносимости"></textarea>
+          </label>
+          <label>
+            Итоговые рекомендации
+            <textarea data-kmis-field="final-recommendations" placeholder="Продолжить упражнения, контроль, повторный курс"></textarea>
+          </label>
+        </div>
+      </section>
+
+      <section id="database" class="panel" data-kmis-page="database" data-role-panel="doctor admin">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Локальная демо-база</p>
+            <h2>Доктора, пациенты и зарегистрированные пользователи</h2>
+          </div>
+          <span class="badge green" data-db-count>0 записей</span>
+        </div>
+        <div class="toolbar">
+          <button class="action secondary" data-export-db type="button">Экспорт базы JSON</button>
+        </div>
+
+        <div class="db-grid">
+          <article>
+            <h3>Доктора</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>ФИО</th>
+                  <th>Роль</th>
+                  <th>Email</th>
+                  <th>Телефон</th>
+                </tr>
+              </thead>
+              <tbody data-doctors-table></tbody>
+            </table>
+          </article>
+          <article>
+            <h3>Пациенты</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>ФИО</th>
+                  <th>Возраст</th>
+                  <th>Диагноз</th>
+                  <th>Представитель</th>
+                </tr>
+              </thead>
+              <tbody data-patients-table></tbody>
+            </table>
+          </article>
+          <article class="wide-db">
+            <h3>Зарегистрированные пользователи</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>Email</th>
+                  <th>Тип доступа</th>
+                  <th>Связанный профиль</th>
+                  <th>Статус</th>
+                </tr>
+              </thead>
+              <tbody data-users-table></tbody>
+            </table>
+          </article>
+        </div>
+      </section>
+
+      <section id="registry" class="panel" data-kmis-page="registry" data-role-panel="doctor admin">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Регистратура</p>
+            <h2>Прием новых пациентов и очередь на сегодня</h2>
+          </div>
+          <span class="badge green" data-registry-count>0 записей</span>
+        </div>
+
+        <div class="registry-grid">
+          <form class="registry-form" data-registry-form>
+            <h3>Новая регистрация</h3>
+            <label>
+              ФИО ребенка
+              <input name="name" value="Омаров Алихан" required />
+            </label>
+            <label>
+              Возраст
+              <input name="age" value="7 лет" required />
+            </label>
+            <label>
+              Дата рождения
+              <input name="birthdate" value="12.06.2018" required />
+            </label>
+            <label>
+              ИИН
+              <input name="iin" value="180612******" required />
+            </label>
+            <label>
+              Диагноз / причина обращения
+              <input name="diagnosis" value="Ожидает первичного приема" required />
+            </label>
+            <label>
+              Законный представитель
+              <input name="guardian" value="Мать: Омарова Дина" required />
+            </label>
+            <label>
+              Телефон
+              <input name="phone" value="+7 700 222 33 44" required />
+            </label>
+            <label>
+              Адрес
+              <input name="address" value="г. Актобе, ул. Жибек жолы, 12" required />
+            </label>
+            <button class="action" type="submit">Зарегистрировать пациента</button>
+          </form>
+
+          <article>
+            <h3>Очередь регистратуры</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>Время</th>
+                  <th>Пациент</th>
+                  <th>Представитель</th>
+                  <th>Статус</th>
+                </tr>
+              </thead>
+              <tbody data-registry-table></tbody>
+            </table>
+          </article>
+        </div>
+      </section>
+
+      <section id="actionLog" class="panel" data-kmis-page="actionLog" data-role-panel="doctor admin">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Аудит КМИС</p>
+            <h2>Журнал действий врача и внешнего расширения</h2>
+          </div>
+          <span class="badge green" data-log-count>0 событий</span>
+        </div>
+        <div class="toolbar">
+          <button class="action secondary" data-export-logs type="button">Скачать журнал JSON</button>
+        </div>
+        <table class="action-log-table">
+          <thead>
+            <tr>
+              <th>Время</th>
+              <th>Пользователь</th>
+              <th>Действие</th>
+              <th>Пациент</th>
+              <th>Источник</th>
+            </tr>
+          </thead>
+          <tbody data-action-log-table></tbody>
+        </table>
+      </section>
+
+      <section id="specialistsStatus" class="panel" data-kmis-page="specialistsStatus" data-role-panel="doctor admin">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Доступность специалистов</p>
+            <h2>Отсутствие специалиста и автозамена расписания</h2>
+          </div>
+          <span class="badge green">умная замена</span>
+        </div>
+        <form class="absence-form" data-absence-form>
+          <label>
+            Кто отсутствует
+            <select name="service">
+              <option value="ЛФК">ЛФК · Ермек</option>
+              <option value="Массаж" selected>Массаж · Айдана</option>
+              <option value="Психолог">Психолог · Мадина</option>
+              <option value="Физиотерапия">Физиотерапия · Руслан</option>
+            </select>
+          </label>
+          <label>
+            Причина
+            <input name="reason" value="специалист отсутствует сегодня" />
+          </label>
+          <button class="action" type="submit">Перестроить расписание на замену</button>
+        </form>
+        <table>
+          <thead>
+            <tr>
+              <th>Дата</th>
+              <th>Было</th>
+              <th>Стало</th>
+              <th>Причина</th>
+            </tr>
+          </thead>
+          <tbody data-replacements-table>
+            <tr class="empty-row"><td colspan="4">Замен пока нет.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="patientPortal" class="panel" data-kmis-page="patientPortal" data-role-panel="patient">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Личный кабинет пациента</p>
+            <h2 data-portal-name>Иванов Тимур</h2>
+          </div>
+          <span class="badge green">доступ родителя</span>
+        </div>
+        <div class="portal-grid">
+          <article>
+            <span>Ребенок</span>
+            <strong data-portal-child>Иванов Тимур</strong>
+          </article>
+          <article>
+            <span>Законный представитель</span>
+            <strong data-portal-guardian>Мать: Иванова Алия Сериковна</strong>
+          </article>
+          <article>
+            <span>Телефон</span>
+            <strong data-portal-phone>+7 701 234 56 78</strong>
+          </article>
+          <article>
+            <span>Диагноз</span>
+            <strong data-portal-diagnosis>ДЦП, спастическая диплегия</strong>
+          </article>
+          <article>
+            <span>Курс</span>
+            <strong data-portal-course>Повторный курс · 14 дней</strong>
+          </article>
+          <article>
+            <span>Документы</span>
+            <strong data-portal-consent>Согласие законного представителя получено</strong>
+          </article>
+        </div>
+        <div class="patient-tools">
+          <form class="appointment-form" data-appointment-form>
+            <h3>Записаться к врачу</h3>
+            <label>
+              Врач
+              <select name="doctor">
+                <option value="Д-р Нурланова Айгуль">Д-р Нурланова Айгуль · реабилитолог</option>
+                <option value="Ермек Тлеубаев">Ермек Тлеубаев · ЛФК</option>
+                <option value="Айдана Сейдахмет">Айдана Сейдахмет · массаж</option>
+              </select>
+            </label>
+            <label>
+              Дата
+              <input name="date" type="date" value="2026-04-20" />
+            </label>
+            <label>
+              Время
+              <select name="time">
+                <option>09:00</option>
+                <option>10:20</option>
+                <option>11:40</option>
+                <option>14:00</option>
+              </select>
+            </label>
+            <button class="action" type="submit">Записаться</button>
+          </form>
+
+          <article>
+            <h3>Уведомления</h3>
+            <ul class="notifications" data-notifications-list>
+              <li>Сегодня посещений нет.</li>
+            </ul>
+          </article>
+        </div>
+        <p class="portal-note">Пациентский доступ показывает персональные данные, курс и расписание. Медицинские поля редактирует только врач.</p>
+      </section>
+
+      <section id="faq" class="panel" data-kmis-page="faq">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Помощь</p>
+            <h2>FAQ: где что находится и что умеет система</h2>
+          </div>
+          <span class="badge green">для демо</span>
+        </div>
+        <div class="faq-grid">
+          <article>
+            <h3>Как войти?</h3>
+            <p>Врач: doctor@aqbobek.kz / 1234. Пациент: parent@demo.kz / 1234. Админ: admin@aqbobek.kz / 1234.</p>
+          </article>
+          <article>
+            <h3>Где база?</h3>
+            <p>Вкладка «База данных» показывает докторов, пациентов и зарегистрированных пользователей.</p>
+          </article>
+          <article>
+            <h3>Где регистратура?</h3>
+            <p>Вкладка «Регистратура» добавляет пациента, учетку родителя и очередь на прием.</p>
+          </article>
+          <article>
+            <h3>Что делает расширение?</h3>
+            <p>Popup Chrome Extension открывает пациента, заполняет форму, строит расписание на 9 рабочих дней и ставит статус выполнено.</p>
+          </article>
+          <article>
+            <h3>Как пациент записывается?</h3>
+            <p>В роли пациента откройте «Мой кабинет», выберите врача, дату и время. Запись появится в регистратуре и уведомлениях.</p>
+          </article>
+          <article>
+            <h3>Что если специалист отсутствует?</h3>
+            <p>Вкладка «Специалисты» перестраивает расписание: процедуры отсутствующего специалиста заменяются доступным специалистом.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+    </div>
+
+    <script src="./db.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
+

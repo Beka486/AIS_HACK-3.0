@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Aqbobek AI RPA Secretary",
+  "description": "Внешний голосовой AI-агент для DOM-навигации, автозаполнения, расписания и статусов в КМИС-песочнице.",
+  "version": "1.0.0",
+  "permissions": ["activeTab", "scripting", "storage", "tabs"],
+  "host_permissions": ["<all_urls>"],
+  "action": {
+    "default_title": "Aqbobek AI Agent",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}

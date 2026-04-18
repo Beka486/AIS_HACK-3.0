@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aqbobek AI Agent</title>
+    <link rel="stylesheet" href="./popup.css" />
+  </head>
+  <body>
+    <main class="agent">
+      <header class="head">
+        <span class="mark">A</span>
+        <div>
+          <h1>Aqbobek AI Agent</h1>
+          <p>Внешний RPA-пульт расширения</p>
+        </div>
+      </header>
+
+      <section class="status" id="status">Откройте песочницу и отправьте команду агенту.</section>
+
+      <textarea id="command" placeholder="Например: Открой первичный прием Иванова"></textarea>
+
+      <div class="controls">
+        <button id="listen" class="primary" type="button">Голос</button>
+        <button id="run" class="dark" type="button">Выполнить</button>
+      </div>
+
+      <div class="chips main-actions">
+        <button data-command="Открой первичный прием Иванова" type="button">Открыть пациента</button>
+        <button data-command="Сформируй умное расписание процедур на 9 рабочих дней" type="button">Расписание</button>
+        <button id="demoFill" type="button">Заполнить форму</button>
+        <button data-command="Отметь ЛФК выполнено, ребенок занимался активно, переносимость хорошая" type="button">Пометить выполнено</button>
+      </div>
+
+      <div class="chips">
+        <button data-command="Добавь пациента Омаров Алихан, 7 лет, ожидает первичного приема, мать: Омарова Дина, телефон +7 700 222 33 44" type="button">Быстро добавить пациента</button>
+        <button data-command="Специалист Массаж отсутствует, перестрой расписание на замену" type="button">Замена специалиста</button>
+        <button data-command="Перейди к выписному эпикризу" type="button">Эпикриз</button>
+      </div>
+
+      <details class="patient-add">
+        <summary>Добавить пациента внешним агентом</summary>
+        <form id="addPatientForm">
+          <input name="name" value="Омаров Алихан" placeholder="ФИО ребенка" required />
+          <input name="age" value="7 лет" placeholder="Возраст" required />
+          <input name="birthdate" value="12.06.2018" placeholder="Дата рождения" />
+          <input name="iin" value="180612******" placeholder="ИИН" />
+          <input name="diagnosis" value="Ожидает первичного приема" placeholder="Диагноз / причина обращения" />
+          <input name="guardian" value="Мать: Омарова Дина" placeholder="Законный представитель" required />
+          <input name="phone" value="+7 700 222 33 44" placeholder="Телефон" required />
+          <input name="address" value="г. Актобе, ул. Жибек жолы, 12" placeholder="Адрес" />
+          <input name="email" value="omarov.parent@demo.kz" placeholder="Email родителя" />
+          <button class="primary" type="submit">Добавить в базу КМИС</button>
+        </form>
+      </details>
+
+      <details class="patient-add" open>
+        <summary>Модуль 5: файлы, шаблоны и безопасное превью</summary>
+        <label class="file-label">
+          Медицинские файлы PDF/TXT
+          <input id="medicalFiles" type="file" accept=".pdf,.txt,.md,.json" multiple />
+        </label>
+        <label class="file-label">
+          Старые шаблоны и истории болезни
+          <input id="templateFiles" type="file" accept=".txt,.md,.json" multiple />
+        </label>
+        <select id="smartPreset">
+          <option value="auto">Умный пресет по диагнозу</option>
+          <option value="cp">ДЦП / спастическая диплегия</option>
+          <option value="speech">ЗРР / логопедический профиль</option>
+          <option value="trauma">Последствия ЧМТ</option>
+        </select>
+        <button id="previewEpicrisis" class="primary" type="button">Сформировать превью эпикриза</button>
+        <section class="preview-box" id="previewBox" hidden>
+          <strong>Превью перед сохранением</strong>
+          <p id="previewText"></p>
+          <button id="confirmPreview" class="dark" type="button">Подтвердить и заполнить эпикриз</button>
+        </section>
+      </details>
+    </main>
+
+    <script src="./popup.js"></script>
+  </body>
+</html>

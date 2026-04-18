@@ -1,0 +1,4 @@
+.aqb-highlight {
+  outline: 4px solid rgba(255, 216, 77, 0.8) !important;
+  transition: outline 0.2s ease;
+}
